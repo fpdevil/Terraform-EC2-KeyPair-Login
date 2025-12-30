@@ -98,19 +98,6 @@ supported_architectures = tolist([
 
 
 ## Connecting the provisioned instance
-Once the provisioning has been completed, the `keys` folder should be populated with the below `2` files matching the name as provided in out `terraform.tfvars` file:
-
-```sh
-# keys folder
-
-# public key file with .pub extension
-ec2_ssh_key.pub
-
-# private key file with .pem extension
-ec2_ssh_key.pem
-```
-From the output, the contents of `public_key_openssh` is what will be present under the `~/.ssh/known_hosts` file under the newly provisioned `EC2` instance.
-
 The `ssh_login` value from output shows how to connect to the provisioned `EC2` instance. We can retrieve the value of the specific parameter as below:
 ```bash
 terraform output -raw ssh_login
