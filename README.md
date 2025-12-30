@@ -17,6 +17,7 @@ output.tf           # provisioned infrastructure details
 keys                # folder where the public/private keys are placed
                     # two files with .pub and .pem extensions will be cerated
                     # under this folder after running
+                    # Create the folder if it does not exist
 ```
 
 Once `Terraform` provisions the infrastrastructure as per the configuration, we can login to the `EC2` instance using the `SSH` private key created and placed locally under the `keys` folder. The *output* from the session provides enough details.
@@ -60,6 +61,7 @@ terraform graph | dot -Tpng > graph.png
 
 # Required
 # Run command to provision the infrastructure
+# NOTE: create "keys" folder before running the below
 terraform apply --var-file=terraform.tfvars -auto-approve
 
 # Optional
@@ -97,7 +99,20 @@ supported_architectures = tolist([
 ```
 
 
-## Connecting the provisioned instance
+## Connecting to the provisioned instance using SSH key
+Once the provisioning has been completed, the `keys` folder should be populated with the below `2` files matching the name as provided in out `terraform.tfvars` file:
+
+```sh
+# keys folder
+
+# public key file with .pub extension
+ec2_ssh_key.pub
+
+# private key file with .pem extension
+ec2_ssh_key.pem
+```
+From the output, the contents of `public_key_openssh` is what will be present under the `~/.ssh/known_hosts` file under the newly provisioned `EC2` instance.
+
 The `ssh_login` value from output shows how to connect to the provisioned `EC2` instance. We can retrieve the value of the specific parameter as below:
 ```bash
 terraform output -raw ssh_login
